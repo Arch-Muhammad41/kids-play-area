@@ -339,6 +339,42 @@ button.tel.ico[aria-expanded=true]{box-shadow:0 0 0 4px #f6c62466}
 #pcredit .telw{align-self:center}
 @media(min-width:700px){#pcredit .telw{position:absolute;right:max(5vw,16px);top:50%;transform:translateY(-50%)}}
 #pcredit:not(.home) .telw{display:none}
+
+#mbtn{flex:0 0 auto;display:inline-grid;place-content:center;gap:5px;width:44px;height:44px;border:0;border-radius:12px;background:#ffffff1a;cursor:pointer}
+#mbtn span{display:block;width:22px;height:2.5px;border-radius:2px;background:#fff;transition:transform .25s,opacity .2s}
+#mbtn:hover{background:#ffffff2e}
+#mbtn:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+#mbtn[aria-expanded=true] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+#mbtn[aria-expanded=true] span:nth-child(2){opacity:0}
+#mbtn[aria-expanded=true] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+#mshade{position:fixed;inset:0;z-index:40;background:#12081ecc;backdrop-filter:blur(2px);animation:fade .2s}
+#mshade[hidden],#mpanel[hidden]{display:none}
+#mpanel{position:fixed;top:0;right:0;bottom:0;z-index:41;width:min(360px,88vw);display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--pur2);color:#fff;box-shadow:-20px 0 50px #0007;animation:mslide .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes mslide{from{transform:translateX(100%)}to{transform:none}}
+#mpanel .mhead{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px 22px;border-bottom:1px solid #ffffff1f}
+#mpanel .mhead b{font:600 22px Fredoka,sans-serif}
+#mclose{width:44px;height:44px;border:0;border-radius:12px;background:#ffffff1a;color:#fff;font-size:18px;cursor:pointer}
+#mclose:focus-visible{outline:3px solid var(--yel)}
+#mlist{overflow-y:auto;padding:8px 12px 16px}
+#mlist h4{margin:16px 10px 6px;font:800 11.5px Nunito,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#bfa9de}
+#mlist a{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 12px;border-radius:12px;color:#f1eafb;text-decoration:none;font-weight:700;font-size:16px}
+#mlist a i{flex:0 0 auto;width:10px;height:10px;border-radius:3px;background:var(--c,#ffffff55)}
+#mlist a.sub{min-height:38px;padding-left:34px;font-size:14.5px;font-weight:600;color:#d7c9ee}
+#mlist a:hover{background:#ffffff14}
+#mlist a:focus-visible{outline:3px solid var(--yel);outline-offset:-2px}
+#mlist a[aria-current=page]{background:var(--yel);color:#2a0f45}
+#mlist a[aria-current=page] i{background:#2a0f45}
+#mpanel .mfoot{padding:14px 22px 18px;border-top:1px solid #ffffff1f;display:grid;gap:2px}
+#mpanel .mfoot small{color:#bfa9de;font-size:12px}
+#mpanel .mfoot b{font:600 17px Fredoka,sans-serif}
+nav .nl{display:none}
+nav a.home{margin-right:auto}
+.telpop{grid-auto-flow:column;gap:8px;padding:8px;border-radius:99px}
+.telpop a.tq{position:relative;width:46px;height:46px;min-height:0;padding:0;justify-content:center;border-radius:50%}
+.telpop a.tq em{position:absolute;right:-2px;top:-2px;width:18px;height:18px;border-radius:50%;background:#2a0f45;color:#fff;font:800 11px/18px Nunito,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--yel)}
+.credit .telw{margin-left:auto;align-self:center}
+.credit button.tel.ico{width:42px;height:42px}
+.credit .telpop{bottom:auto;top:50%;right:calc(100% + 10px);transform:translateY(-50%)}
 </style>
 </head>
 <body>
@@ -351,7 +387,7 @@ button.tel.ico[aria-expanded=true]{box-shadow:0 0 0 4px #f6c62466}
       <button id="go"><b></b>Enter with music</button>
       <button id="goQuiet">Enter without sound</button>
     </div>
-    <div class="cr"><small>Prepared by</small><b>Arch. Muhammad Mudhafer</b></div><span class="telw"><button type="button" class="tel ico" aria-expanded="false" aria-controls="tp1" aria-label="Phone numbers of Arch. Muhammad Mudhafer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></button><span class="telpop" id="tp1" hidden><a href="tel:+9647814254141" aria-label="Call 0781 425 4141"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span dir="ltr">0781 425 4141</span></a><a href="tel:+9647507254110" aria-label="Call 0750 725 4110"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span dir="ltr">0750 725 4110</span></a></span></span>
+    <div class="cr"><small>Prepared by</small><b>Arch. Muhammad Mudhafer</b></div><span class="telw"><button type="button" class="tel ico" aria-expanded="false" aria-controls="tp1" aria-label="Phone numbers of Arch. Muhammad Mudhafer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></button><span class="telpop" id="tp1" hidden><a class="tq" href="tel:+9647814254141" aria-label="Call Arch. Muhammad Mudhafer, line 1" title="Call · line 1"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><em>1</em></a><a class="tq" href="tel:+9647507254110" aria-label="Call Arch. Muhammad Mudhafer, line 2" title="Call · line 2"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><em>2</em></a></span></span>
   </div>
   <div class="layer" id="mont" aria-hidden="true"></div>
   <div class="layer" id="bars" aria-hidden="true"><span style="top:0;background:#f6c624"></span><span style="top:25%;background:#ff3fa4;animation-delay:.06s"></span><span style="top:50%;background:#35e0f0;animation-delay:.12s"></span><span style="top:75%;background:#2457a8;animation-delay:.18s"></span></div>
@@ -375,11 +411,12 @@ button.tel.ico[aria-expanded=true]{box-shadow:0 0 0 4px #f6c62466}
     <span class="ball" style="left:74%;--s:40px;--c:#ea6f96;--h:240px;--d:.65s"></span>
     <span class="ball" style="left:88%;--s:52px;--c:#2457a8;--h:280px;--d:.85s"></span>
     <div id="conf"></div>
-    <div class="cr"><small>Prepared by</small><b>Arch. Muhammad Mudhafer</b></div><span class="telw"><button type="button" class="tel ico" aria-expanded="false" aria-controls="tp2" aria-label="Phone numbers of Arch. Muhammad Mudhafer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></button><span class="telpop" id="tp2" hidden><a href="tel:+9647814254141" aria-label="Call 0781 425 4141"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span dir="ltr">0781 425 4141</span></a><a href="tel:+9647507254110" aria-label="Call 0750 725 4110"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span dir="ltr">0750 725 4110</span></a></span></span>
+    <div class="cr"><small>Prepared by</small><b>Arch. Muhammad Mudhafer</b></div><span class="telw"><button type="button" class="tel ico" aria-expanded="false" aria-controls="tp2" aria-label="Phone numbers of Arch. Muhammad Mudhafer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></button><span class="telpop" id="tp2" hidden><a class="tq" href="tel:+9647814254141" aria-label="Call Arch. Muhammad Mudhafer, line 1" title="Call · line 1"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><em>1</em></a><a class="tq" href="tel:+9647507254110" aria-label="Call Arch. Muhammad Mudhafer, line 2" title="Call · line 2"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><em>2</em></a></span></span>
   </div>
   <button id="introSkip">Skip ›</button>
 </div>
-<nav aria-label="Sections"><a class="home" href="#home"><b><i></i>Kids Play Area<small>Arch. Muhammad Mudhafer</small></b></a><div class="nl"><a href="#home">Home</a><a href="#zones">Plan</a><a href="#game">Game zone</a><a href="#soft">Soft play</a><a href="#kg">Kids 4–5</a><a href="#lobby">Lobby</a><a href="#games">Games</a><a href="#gallery">Gallery</a><a href="#drawings">Drawings</a></div><button id="mus" aria-pressed="false"><i><u></u><u></u><u></u></i>Music off</button></nav>
+<nav aria-label="Sections"><a class="home" href="#home"><b><i></i>Kids Play Area<small>Arch. Muhammad Mudhafer</small></b></a><div class="nl"><a href="#home">Home</a><a href="#zones">Plan</a><a href="#game">Game zone</a><a href="#soft">Soft play</a><a href="#kg">Kids 4–5</a><a href="#lobby">Lobby</a><a href="#games">Games</a><a href="#gallery">Gallery</a><a href="#drawings">Drawings</a></div><button id="mus" aria-pressed="false"><i><u></u><u></u><u></u></i>Music off</button><button id="mbtn" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="Menu"><span></span><span></span><span></span></button></nav>
+<div id="mshade" hidden></div><aside id="mpanel" aria-label="All sections" hidden><div class="mhead"><b>All sections</b><button id="mclose" type="button" aria-label="Close menu">✕</button></div><div id="mlist"></div><div class="mfoot"><small>Prepared by</small><b>Arch. Muhammad Mudhafer</b></div></aside>
 <div id="crumb"><a href="#home">‹ Home</a><span id="crumbT"></span></div>
 
 <header class="hero" data-page="home">
@@ -389,7 +426,7 @@ button.tel.ico[aria-expanded=true]{box-shadow:0 0 0 4px #f6c62466}
   <div class="sign">
     <h1>Kids Play Area, Erbil</h1>
     <p>A 460 m² basement turned into one bright world: a neon game zone, a soft play frame for ages 6–12, a calm pastel room for ages 4–5, and a welcoming lobby with lockers and a cashier lounge.</p>
-    <div class="credit"><small>Prepared by</small><b>Arch. Muhammad Mudhafer</b></div>
+    <div class="credit"><small>Prepared by</small><b>Arch. Muhammad Mudhafer</b><span class="telw"><button type="button" class="tel ico" aria-expanded="false" aria-controls="tp3" aria-label="Phone numbers of Arch. Muhammad Mudhafer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></button><span class="telpop" id="tp3" hidden><a class="tq" href="tel:+9647814254141" aria-label="Call Arch. Muhammad Mudhafer, line 1" title="Call · line 1"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><em>1</em></a><a class="tq" href="tel:+9647507254110" aria-label="Call Arch. Muhammad Mudhafer, line 2" title="Call · line 2"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><em>2</em></a></span></span></div>
   </div>
   <div class="facts">
     <div class="fact"><b>460 m²</b><span>Basement hall</span></div>
@@ -521,7 +558,7 @@ button.tel.ico[aria-expanded=true]{box-shadow:0 0 0 4px #f6c62466}
 
 <dialog id="dv" aria-label="Drawing viewer"><div class="dvw"><div class="dvbar"><b id="dvT"></b><button id="dvOut" aria-label="Zoom out">−</button><span id="dvZ">Fit</span><button id="dvIn" aria-label="Zoom in">+</button><button id="dvFit">Fit</button><button id="dvPrev" aria-label="Previous sheet">‹</button><button id="dvNext" aria-label="Next sheet">›</button><button id="dvClose">Close</button></div><div class="dvbox" id="dvBox"><img id="dvImg" alt="" draggable="false"></div></div></dialog>
 
-<div id="pcredit"><span>Prepared by</span><b>Arch. Muhammad Mudhafer</b><span class="telw"><button type="button" class="tel ico" aria-expanded="false" aria-controls="tp3" aria-label="Phone numbers of Arch. Muhammad Mudhafer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></button><span class="telpop" id="tp3" hidden><a href="tel:+9647814254141" aria-label="Call 0781 425 4141"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span dir="ltr">0781 425 4141</span></a><a href="tel:+9647507254110" aria-label="Call 0750 725 4110"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span dir="ltr">0750 725 4110</span></a></span></span><small>Kids Play Area, Erbil · interior design</small></div>
+<div id="pcredit"><span>Prepared by</span><b>Arch. Muhammad Mudhafer</b><small>Kids Play Area, Erbil · interior design</small></div>
 <div id="pager" class="band"><a id="pgPrev" href="#home"><small>Previous</small><b></b></a><a id="pgNext" href="#home"><small>Next</small><b></b></a></div>
 
 <footer class="band">
@@ -785,6 +822,19 @@ li.addEventListener('click',()=>step(1));
 
 document.addEventListener('click',e=>{const b=e.target.closest('button.tel.ico');document.querySelectorAll('.telpop').forEach(p=>{const own=b&&p.id===b.getAttribute('aria-controls');const open=own&&p.hidden;if(own||!e.target.closest('.telpop')){p.hidden=!open;document.querySelector(`[aria-controls="${p.id}"]`).setAttribute('aria-expanded',open)}})});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.telpop:not([hidden])').forEach(p=>{p.hidden=true;const b=document.querySelector(`[aria-controls="${p.id}"]`);b.setAttribute('aria-expanded','false');b.focus()})});
+
+(()=>{const MB=document.getElementById('mbtn'),MP=document.getElementById('mpanel'),MS=document.getElementById('mshade'),ML=document.getElementById('mlist');
+const G=[['',[['home','Home']]],['Project',[['zones','Zoning plan']]],['Zones',[['game','Game zone','#7b3fc4'],['soft','Soft play 6–12','#2f7fd1'],['kg','Kids 4–5','#3aa37a'],['lobby','Lobby & cashier','#c8902a']]],
+ ['Details',[['games','Game types'],['gallery','Gallery']]],
+ ['Shop drawings',[['drawings','All sheets'],['drawings/sd01','Walls & doors',0,1],['drawings/sd02','Ceiling',0,1],['drawings/sd03','Floor',0,1],['drawings/sd04','AC & ducts',0,1],['drawings/el-game','Elevations · game zone',0,1],['drawings/el-soft','Elevations · soft play',0,1],['drawings/el-kg','Elevations · kids 4–5',0,1],['drawings/el-cashier','Elevations · cashier',0,1],['drawings/el-lobby','Elevations · lobby',0,1],['drawings/fin','Wall finishes',0,1]]]];
+ML.innerHTML=G.map(([h,it])=>(h?`<h4>${h}</h4>`:'')+it.map(([k,n,c,s])=>`<a href="#${k}"${s?' class="sub"':''}><i${c?` style="--c:${c}"`:''}></i>${n}</a>`).join('')).join('');
+const mark=()=>{const h=location.hash.slice(1)||'home';ML.querySelectorAll('a').forEach(a=>{const k=a.getAttribute('href').slice(1);(k===h||(h==='drawings/all'&&k==='drawings'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})};
+const open=()=>{mark();MP.hidden=false;MS.hidden=false;MB.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';(ML.querySelector('[aria-current]')||ML.querySelector('a')).focus({preventScroll:true})};
+const close=f=>{if(MP.hidden)return;MP.hidden=true;MS.hidden=true;MB.setAttribute('aria-expanded','false');document.body.style.overflow='';if(f)MB.focus()};
+MB.onclick=()=>MP.hidden?open():close(true);document.getElementById('mclose').onclick=()=>close(true);MS.onclick=()=>close(true);
+ML.addEventListener('click',e=>{if(e.target.closest('a'))close(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!MP.hidden)close(true);if(e.key==='Tab'&&!MP.hidden){const f=[...MP.querySelectorAll('a,button')];if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus()}}});
+addEventListener('hashchange',mark)})();
 </script>
 </body>
 </html>
