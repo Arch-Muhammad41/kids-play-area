@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kids Play Area Erbil</title>
+<meta name="claude:search" content="A showcase website for a kids play centre concept in a basement hall: neon arcade game zone, soft play frame, a pastel area for ages 4 to 5, lockers lobby and cashier lounge. It opens with an animated intro set to playful synthesised music: a montage of renders with colour wipes, then neon lines, confetti and bouncing letters. A home page leads by clickable cards into separate pages for each zone, a coloured zoning plan of the hall a game types catalogue with sizes and power, zoomable shop drawings and a gallery, where visitors and open any image full screen in a gallery. Bright, playful look with yellow and blue floor circles and purple signage, like an interior design portfolio or venue brochure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* VOICE occasion: a children's venue brochure, bright and confident
+   IDEA the hall's own wayfinding: purple cloud signs, yellow discs ringed in blue on vinyl
+   PICTURE full-bleed render of the neon game corridor, then a coloured zoning plan drawn from the layout data
+   COLOUR white ground, deep purple lead, sign yellow accent, ring blue support, each zone band in its own render colour
+   TYPE Fredoka (the rounded sign lettering) + Nunito, Noto Sans Arabic for Kurdish lines
+   LAYOUT hero image full width with title on a purple sign block at lower left; plan beside zone list; zone bands alternate image/text; gallery grid */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#130b1d);--ink:light-dark(#1c1430,#f2edf9);--soft:light-dark(#5b5370,#b9aecb);--line:light-dark(#e7e1ef,#2f2443);--card:light-dark(#f7f4fb,#1d132b);--pur:#4b1d78;--pur2:#2a0f45;--yel:#f6c624;--blu:#2457a8;--pink:#ea6f96;--mint:light-dark(#dcefe4,#17271f);--cream:light-dark(#fbf3e6,#241b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:700}
+h3{font-size:20px;font-weight:600}
+p{margin:.6em 0;max-width:62ch}
+.ku{font-family:"Noto Sans Arabic",sans-serif;direction:rtl;font-weight:500}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:20;background:var(--pur2);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:10px max(5vw,16px)}
+nav b{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600;margin-right:auto;display:flex;align-items:center;gap:8px}
+nav b i{width:22px;height:22px;border-radius:50%;background:var(--yel);box-shadow:0 0 0 4px var(--blu)}
+nav a{color:#e9dcff;text-decoration:none;font-weight:700;font-size:15px;padding:8px 2px}
+nav a:hover,nav a:focus-visible{color:var(--yel)}
+.hero{position:relative;background:var(--pur2)}
+.hero img{width:100%;height:min(78svh,760px);object-fit:cover}
+.sign{position:relative;margin:-140px 0 0 max(5vw,16px);max-width:640px;background:var(--pur);color:#fff;border-radius:28px;padding:28px 32px 26px;box-shadow:0 18px 0 -8px var(--yel)}
+.sign h1{font-size:clamp(40px,6vw,68px);font-weight:700}
+.sign .ku{font-size:clamp(20px,2.6vw,26px);color:var(--yel);margin:10px 0 4px}
+.sign p{color:#e6dcf5;margin:8px 0 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;max-width:1240px;margin:34px auto 0}
+.fact{border-top:3px solid var(--yel);padding-top:8px}
+.fact b{display:block;font-family:Fredoka,sans-serif;font-size:clamp(26px,3vw,34px);font-weight:600;white-space:nowrap}
+.fact span{color:var(--soft);font-size:15px}
+.plan{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:24px}
+.fig{position:relative;aspect-ratio:27.2/22.9;width:100%}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.zl{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.zl a{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;color:inherit;text-decoration:none;min-height:44px}
+.zl a:hover,.zl a:focus-visible,.zl a.on{background:var(--card)}
+.zl i{width:22px;height:22px;border-radius:7px}
+.zl em{font-style:normal;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.zone{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3.5vw,44px);align-items:start}
+.zone.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+.zone.flip .main{order:2}
+.main button{border-radius:22px;overflow:hidden}
+.main img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.copy .ku{font-size:19px;margin:8px 0 2px;opacity:.9}
+.tag{display:inline-block;font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px;margin-bottom:14px}
+ul.pts{padding-left:1.1em;margin:.8em 0}
+ul.pts li{margin:.25em 0}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.thumbs img{aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+button.pic{all:unset;cursor:zoom-in;display:block;border-radius:12px}
+button.pic:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+button.pic img{transition:transform .35s}
+button.pic:hover img{transform:scale(1.03)}
+.game{background:#1a0b2b;color:#f3ecff}
+.game .copy p,.game .copy li{color:#d8cbea}
+.game .tag{background:#ff3fa4;color:#fff}
+.soft{background:var(--bg)}
+.soft .tag{background:#e0322c;color:#fff}
+.kg{background:var(--mint)}
+.kg .tag{background:var(--pink);color:#fff}
+.lobby{background:var(--cream)}
+.lobby .tag{background:var(--blu);color:#fff}
+.det{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.det figure{margin:0}
+.det img{aspect-ratio:1;object-fit:cover;border-radius:18px}
+.det figcaption{font-weight:700;margin-top:8px}
+.det small{display:block;color:var(--soft);font-weight:400;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}
+.chips button{font:700 15px Nunito,sans-serif;border:2px solid var(--line);background:transparent;color:inherit;border-radius:99px;padding:9px 16px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--pur);border-color:var(--pur);color:#fff}
+.chips button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.grid img{aspect-ratio:3/2;object-fit:cover;border-radius:12px}
+.count{color:var(--soft)}
+footer{background:var(--pur2);color:#e6dcf5}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
+footer h2{color:#fff}
+footer a{color:var(--yel);font-weight:700}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:var(--yel);color:#2a0f45!important;text-decoration:none;margin-top:14px}
+dialog{border:0;padding:0;background:#0d0716;color:#fff;max-width:100vw;max-height:100vh;width:100vw;height:100vh}
+dialog::backdrop{background:#0d0716}
+.lb{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.lb img{width:100%;height:100%;object-fit:contain}
+.lb .bar{display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}
+.lb .bar span{margin-right:auto;font-weight:700}
+.lb button{font:700 15px Nunito,sans-serif;min-height:44px;min-width:44px;padding:0 16px;border-radius:99px;border:0;background:#2c1d43;color:#fff;cursor:pointer}
+.lb button:focus-visible{outline:3px solid var(--yel)}
+.note{font-size:14px;color:var(--soft)}
+@media(max-width:900px){.det{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.plan,.zone,.zone.flip,footer .wrap{grid-template-columns:minmax(0,1fr)}.zone.flip .main{order:0}.sign{margin:-70px 16px 0;padding:22px}nav a{font-size:14px}}
+@media(max-width:600px){.hero img{height:52svh}.thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.thumbs button:nth-child(3){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button.pic img{transition:none}}
+/* intro v2: a start screen with a play button (sound needs a click), a beat-cut montage of renders with colour wipes and action words, then a neon finale (disc lands, letters bounce, balls, confetti) and the curtain lifts. Music is synthesised in the page with Web Audio, 120 bpm */
+#intro{position:fixed;inset:0;z-index:100;background:#1a0b2b;color:#fff;overflow:hidden;transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .9s}
+#intro.out{transform:translateY(-100%)}
+#intro.gone{display:none}
+#intro .layer{position:absolute;inset:0;display:grid;place-items:center}
+#gate{text-align:center;padding:16px;transition:opacity .35s,transform .35s}
+#intro.run #gate{opacity:0;transform:scale(1.15);pointer-events:none}
+#gate .disc{transform:none;animation:pulse 1.6s ease-in-out infinite}
+#gate h2{font-size:clamp(38px,7vw,76px);margin:26px 0 6px}
+#gate p{color:#cdbde6;margin:0 auto 28px}
+#go{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:14px;font:700 clamp(18px,2.2vw,22px) Fredoka,sans-serif;background:#f6c624;color:#2a0f45;padding:16px 32px;border-radius:99px;box-shadow:0 8px 0 #b38a00;transition:transform .15s,box-shadow .15s}
+#go:hover{transform:translateY(-2px)}
+#go:active{transform:translateY(5px);box-shadow:0 3px 0 #b38a00}
+#go:focus-visible,#goQuiet:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#go b{width:0;height:0;border-left:16px solid #2a0f45;border-top:10px solid transparent;border-bottom:10px solid transparent}
+#goQuiet{all:unset;cursor:pointer;display:block;margin:14px auto 0;color:#cdbde6;font-weight:700;text-decoration:underline;min-height:44px;line-height:44px;width:max-content}
+#mont{display:block;transition:opacity .4s}
+#intro.fin #mont{opacity:0}
+#mont .f{position:absolute;inset:0;clip-path:inset(0 100% 0 0)}
+#mont .f:nth-child(even){clip-path:inset(0 0 0 100%)}
+#mont .f img{width:100%;height:100%;object-fit:cover;transform:scale(1.2)}
+#mont .f::after{content:'';position:absolute;inset:0;background:radial-gradient(transparent 40%,#1a0b2baa)}
+#mont .f.on{animation:wipe .38s cubic-bezier(.7,0,.3,1) forwards}
+#mont .f.on img{animation:kb 1.4s linear forwards}
+#mont .w{position:absolute;z-index:2;left:50%;top:50%;font:700 clamp(64px,14vw,190px)/1 Fredoka,sans-serif;color:var(--c);-webkit-text-stroke:4px #1a0b2b;paint-order:stroke fill;text-shadow:0 10px 0 #1a0b2b;transform:translate(-50%,-50%) scale(0) rotate(-10deg);white-space:nowrap}
+#mont .f.on .w{animation:word .55s .15s cubic-bezier(.3,1.7,.5,1) forwards}
+#bars{display:block;pointer-events:none;z-index:3}
+#bars span{position:absolute;left:0;right:0;height:25%;transform:translateX(-101%)}
+#bars.go span{animation:bar .8s cubic-bezier(.7,0,.3,1) forwards}
+#fin,#mont{pointer-events:none}
+#fin{opacity:0;transition:opacity .3s}
+#intro.fin #fin{opacity:1}
+#intro svg.neon{position:absolute;inset:0;width:100%;height:100%}
+#intro .ln{fill:none;stroke-width:6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+#intro.fin .ln{animation:draw 1.1s ease-out forwards}
+#intro .ln.p{stroke:#ff3fa4;filter:drop-shadow(0 0 8px #ff3fa4)}
+#intro .ln.c{stroke:#35e0f0;filter:drop-shadow(0 0 8px #35e0f0)}
+#intro .ln.r{stroke:#e0322c;stroke-width:4}
+#intro .box{position:relative;text-align:center;padding:0 16px}
+#intro .disc{width:clamp(110px,18vw,170px);aspect-ratio:1;margin:0 auto 22px;border-radius:50%;background:#f6c624;box-shadow:0 0 0 clamp(10px,1.4vw,14px) #2457a8,0 18px 40px #0008;display:grid;place-items:center}
+#fin .disc{transform:translateY(-120vh)}
+#intro.fin #fin .disc{animation:drop .9s .1s cubic-bezier(.3,1.5,.5,1) forwards,spin 6s 1s linear infinite}
+#intro .disc i{width:34%;aspect-ratio:1;border-radius:50%;background:#ea6f96}
+#intro .fh{font-size:clamp(46px,9vw,110px);font-weight:700;line-height:1;margin:0;display:flex;flex-wrap:wrap;justify-content:center}
+#intro .fh span{display:inline-block;opacity:0;transform:translateY(80%) scale(.4) rotate(var(--r))}
+#intro.fin .fh span{animation:pop .5s cubic-bezier(.3,1.7,.5,1) forwards,wob 1.2s ease-in-out infinite alternate}
+#intro .sub{font-size:clamp(17px,2vw,22px);color:#cdbde6;margin-top:16px;opacity:0}
+#intro.fin .sub{animation:fade .6s 1.8s forwards}
+#intro .ball{position:absolute;bottom:-60px;width:var(--s);height:var(--s);border-radius:50%;background:var(--c);box-shadow:inset -6px -8px 0 #0003}
+#intro.fin .ball{animation:bounce 1.5s var(--d) ease-out forwards}
+#intro .cf{position:absolute;top:-30px;width:10px;height:16px;border-radius:2px;opacity:0}
+#intro.fin .cf{animation:fall var(--t) var(--d) linear forwards}
+#intro .cr{position:absolute;left:max(16px,3vw);bottom:max(16px,3vw);display:grid;gap:2px;text-align:start}
+#fin .cr{opacity:0}
+#intro.fin #fin .cr{animation:fade .6s 2.2s forwards}
+#intro .cr small{color:#bfb0d6;font-size:13px}
+#intro .cr b{font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(17px,2vw,22px)}
+#introSkip{position:absolute;z-index:5;right:max(16px,3vw);bottom:max(16px,3vw);font:700 15px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid #ffffff66;background:#1a0b2b99;color:#fff;cursor:pointer;display:none}
+#intro.run #introSkip{display:block}
+#introSkip:focus-visible{outline:3px solid #f6c624}
+#mus{font:700 14px Nunito,sans-serif;color:#2a0f45;background:var(--yel);border:0;border-radius:99px;min-height:36px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+#mus i{display:inline-flex;gap:2px;align-items:flex-end;height:14px;width:auto;background:none;box-shadow:none;border-radius:0}
+#mus i u{width:3px;background:#2a0f45;height:40%}
+#mus.on i u{animation:eq .8s ease-in-out infinite alternate}
+#mus.on i u:nth-child(2){animation-delay:-.3s}
+#mus.on i u:nth-child(3){animation-delay:-.55s}
+#mus:focus-visible{outline:3px solid #fff}
+nav b small{font:600 13px Nunito,sans-serif;color:#cdbde6;margin-left:6px}
+.credit{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-top:14px;padding-top:12px;border-top:1px solid #ffffff33}
+.credit small{color:#cdbde6}
+.credit b{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;color:#fff}
+@media(max-width:600px){nav b small{display:none}#intro .cr{left:16px;right:16px;bottom:76px}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes kb{to{transform:scale(1)}}
+@keyframes word{to{transform:translate(-50%,-50%) scale(1) rotate(-4deg)}}
+@keyframes bar{45%,55%{transform:none}100%{transform:translateX(101%)}}
+@keyframes drop{to{transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wob{from{translate:0 0}to{translate:0 -6px}}
+@keyframes fall{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:1;transform:translate(var(--x),110vh) rotate(var(--a))}}
+@keyframes eq{to{height:100%}}
+@keyframes bounce{0%{transform:translateY(0)}45%{transform:translateY(calc(-1 * var(--h)))}70%{transform:translateY(-70px)}85%{transform:translateY(calc(-.45 * var(--h)))}100%{transform:translateY(-70px)}}
+@media(prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}#intro{transition:opacity .3s}#intro.out{transform:none;opacity:0}#mont{display:none}}
+
+[data-page]{display:none}
+[data-page].show{display:block}
+.show.enter{animation:pageIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px)}}
+nav a.home{margin-right:auto;padding:0;color:#fff}
+nav a.home b{margin-right:0}
+nav a[aria-current=page]{color:var(--yel);box-shadow:inset 0 -3px 0 var(--yel)}
+#crumb{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);background:var(--card);border-bottom:1px solid var(--line);font-weight:700}
+#crumb a{color:var(--pur);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+:root[data-theme=dark] #crumb a{color:var(--yel)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #crumb a{color:var(--yel)}}
+#crumb span{color:var(--soft)}
+#crumb.hide,#pager.hide{display:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:22px}
+.card{position:relative;display:block;aspect-ratio:4/3;border-radius:22px;overflow:hidden;color:#fff;text-decoration:none;background:#1a0b2b;transition:transform .25s,box-shadow .25s}
+.show.enter .card{animation:pageIn .5s calc(.08s * var(--i)) cubic-bezier(.2,.8,.2,1) both}
+.card img,.card svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 35%,#1a0b2bdd)}
+.card span{position:absolute;z-index:1;left:18px;right:18px;bottom:16px;display:grid;gap:2px}
+.card b{font:600 24px/1.1 Fredoka,sans-serif}
+.card small{color:#e6dcf5;font-size:15px}
+.card em{position:absolute;z-index:1;top:14px;left:14px;font-style:normal;font-weight:700;font-size:13px;background:var(--c);color:#1a0b2b;padding:4px 10px;border-radius:99px}
+.card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:0 14px 30px #1a0b2b44}
+.card:hover img,.card:hover svg{transform:scale(1.06)}
+.card:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.card.plan{background:#f2edf9}
+#pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;max-width:1240px;margin:0 auto}
+#pager a{display:grid;gap:2px;padding:18px 22px;border-radius:18px;border:2px solid var(--line);color:inherit;text-decoration:none;min-height:44px}
+#pager a:hover,#pager a:focus-visible{border-color:var(--pur);background:var(--card)}
+#pager #pgNext{text-align:end}
+#pager small{color:var(--soft);font-weight:700}
+#pager b{font:600 22px Fredoka,sans-serif}
+#pager a.none{visibility:hidden}
+
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:22px 0 6px}
+.tally div{border-top:3px solid var(--yel);padding-top:8px}
+.tally b{display:block;font:600 clamp(26px,3vw,34px) Fredoka,sans-serif;white-space:nowrap}
+.tally span{color:var(--soft);font-size:15px}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.gc{border:2px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--bg);display:grid;gap:8px;align-content:start}
+.show.enter .gc{animation:pageIn .45s calc(.025s * var(--i)) both}
+.gc h3{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+.gc h3 em{font:700 13px Nunito,sans-serif;font-style:normal;white-space:nowrap;color:var(--soft)}
+.gc .t{justify-self:start;font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px;color:#1a0b2b}
+.gc p{margin:0;font-size:15px}
+.gc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:4px 0 0;font-size:14px}
+.gc dt{color:var(--soft)}
+.gc dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.gc .tbc{color:#c2410c}
+.dcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.dc{all:unset;cursor:zoom-in;display:grid;gap:10px;border:2px solid var(--line);border-radius:18px;padding:12px;background:#fff;color:#1c1430}
+.dc img{width:100%;aspect-ratio:841/594;object-fit:cover;border-radius:10px;border:1px solid #e7e1ef}
+.dc b{font:600 20px Fredoka,sans-serif}
+.dc small{color:#5b5370;font-size:15px}
+.dc:hover,.dc:focus-visible{border-color:var(--pur);box-shadow:0 10px 24px #1a0b2b22}
+.dc:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.dlay{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start;margin-top:24px}
+.dmenu{position:sticky;top:76px;display:grid;gap:4px;padding:14px;border:2px solid var(--line);border-radius:20px;background:var(--card)}
+.dmenu h3{margin:12px 8px 4px;font:700 12px Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.dmenu h3:first-child{margin-top:2px}
+.dmenu a{display:flex;align-items:center;gap:10px;min-height:42px;padding:6px 10px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.dmenu a i{flex:0 0 auto;width:12px;height:12px;border-radius:4px;background:var(--c,#999)}
+.dmenu a em{margin-left:auto;font-style:normal;font-size:12px;color:var(--soft);font-weight:700}
+.dmenu a:hover{background:light-dark(#ece5f6,#2a1d3d)}
+.dmenu a:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
+.dmenu a[aria-current=true]{background:var(--pur);color:#fff}
+.dmenu a[aria-current=true] em{color:#e3d6f7}
+.dpanel{min-width:0}
+.dpanel>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+.dpanel>header h3{margin:0;font:600 clamp(24px,2.6vw,32px) Fredoka,sans-serif}
+.dpanel>header span{font-weight:800;color:var(--soft);font-size:14px}
+.dpanel>p{margin:0 0 18px;color:var(--soft);max-width:70ch}
+.dfig{all:unset;box-sizing:border-box;cursor:zoom-in;display:grid;gap:8px;width:100%;border:2px solid var(--line);border-radius:18px;padding:12px;background:#fff;color:#1c1430;margin-bottom:18px}
+.dfig img{width:100%;height:auto;border-radius:10px;border:1px solid #e7e1ef;background:#fff}
+.dfig b{font:600 19px Fredoka,sans-serif}
+.dfig small{color:#5b5370;font-size:14.5px}
+.dfig:hover,.dfig:focus-visible{border-color:var(--pur);box-shadow:0 10px 24px #1a0b2b22}
+.dfig:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.dtbl{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:22px}
+.dtbl th,.dtbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.dtbl th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.dtbl td:first-child{font-weight:800;white-space:nowrap}
+.dtbl .sw{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px;border:1px solid #0002}
+@media(max-width:900px){.dlay{grid-template-columns:minmax(0,1fr);gap:16px}
+ .dmenu{top:58px;z-index:5;display:flex;overflow-x:auto;scrollbar-width:none;gap:6px;padding:8px;border-radius:16px}
+ .dmenu::-webkit-scrollbar{display:none}
+ .dmenu h3{display:none}.dmenu a{flex:0 0 auto;white-space:nowrap;min-height:40px}.dmenu a em{display:none}
+ .dgrid{grid-template-columns:minmax(0,1fr)}}
+#dv{border:0;padding:0;width:100vw;height:100vh;max-width:100vw;max-height:100vh;background:#e9e6ef}
+#dv::backdrop{background:#1a0b2b}
+.dvw{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.dvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:#1a0b2b;color:#fff}
+.dvbar b{margin-right:auto;font:600 17px Fredoka,sans-serif}
+.dvbar span{min-width:3.5em;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.dvbar button{font:700 16px Nunito,sans-serif;min-width:44px;min-height:44px;padding:0 14px;border-radius:99px;border:0;background:#2c1d43;color:#fff;cursor:pointer}
+.dvbar button:focus-visible{outline:3px solid var(--yel)}
+.dvbox{overflow:auto;cursor:grab;touch-action:pan-x pan-y}
+.dvbox.drag{cursor:grabbing}
+.dvbox img{display:block;max-width:none;margin:0 auto;user-select:none}
+@media(max-width:700px){.dcards{grid-template-columns:minmax(0,1fr)}}
+
+nav{flex-wrap:nowrap;gap:14px}
+nav .nl{display:flex;align-items:center;gap:2px 16px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;justify-content:flex-end;white-space:nowrap}
+nav .nl::-webkit-scrollbar{display:none}
+nav .nl a{flex:0 0 auto}
+nav a.home{margin-right:0;flex:0 0 auto}
+#mus{flex:0 0 auto;white-space:nowrap}
+@media(max-width:1360px){nav b small{display:none}}
+@media(max-width:1100px){nav .nl{justify-content:flex-start;mask-image:linear-gradient(90deg,#000 88%,transparent)}}
+@media(max-width:600px){#mus{padding:0 10px;font-size:0;gap:0}#mus i{margin:0}}
+#pcredit{max-width:1240px;margin:8px auto 0;padding:22px max(5vw,16px) 6px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 10px;text-align:center;border-top:2px dashed var(--line)}
+#pcredit span{color:var(--soft);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+#pcredit b{font:600 24px Fredoka,sans-serif;color:light-dark(var(--pur),var(--yel))}
+#pcredit small{flex-basis:100%;color:var(--soft);font-size:13px}
+</style>
+</head>
+<body>
+<div id="intro" role="dialog" aria-label="Welcome">
+  <div class="layer" id="gate">
+    <div>
+      <div class="disc"><i></i></div>
+      <h2>Kids Play Area</h2>
+      <p>Interior design concept · Erbil</p>
+      <button id="go"><b></b>Enter with music</button>
+      <button id="goQuiet">Enter without sound</button>
+    </div>
+    <div class="cr"><small>Prepared by</small><b>Arch. Muhammad Mudhafer</b></div>
+  </div>
+  <div class="layer" id="mont" aria-hidden="true"></div>
+  <div class="layer" id="bars" aria-hidden="true"><span style="top:0;background:#f6c624"></span><span style="top:25%;background:#ff3fa4;animation-delay:.06s"></span><span style="top:50%;background:#35e0f0;animation-delay:.12s"></span><span style="top:75%;background:#2457a8;animation-delay:.18s"></span></div>
+  <div class="layer" id="fin">
+    <svg class="neon" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+      <path class="ln p" pathLength="1" d="M-20 90 L1020 40"/>
+      <path class="ln c" pathLength="1" d="M-20 520 L1020 560" style="animation-delay:.2s"/>
+      <path class="ln r" pathLength="1" d="M120 -20 L60 620" style="animation-delay:.35s"/>
+      <path class="ln c" pathLength="1" d="M900 -20 L960 620" style="animation-delay:.5s"/>
+      <path class="ln p" pathLength="1" d="M-20 300 Q250 220 500 300 T1020 300" style="animation-delay:.7s;opacity:.55"/>
+    </svg>
+    <div class="box">
+      <div class="disc"><i></i></div>
+      <h1 class="fh" id="introT">Kids Play Area</h1>
+      <div class="sub">Game zone · Soft play · Kids 4–5 · Lobby</div>
+    </div>
+    <span class="ball" style="left:8%;--s:46px;--c:#f6c624;--h:260px;--d:.5s"></span>
+    <span class="ball" style="left:22%;--s:34px;--c:#35e0f0;--h:200px;--d:.75s"></span>
+    <span class="ball" style="left:38%;--s:28px;--c:#ff8a1f;--h:150px;--d:1.05s"></span>
+    <span class="ball" style="left:62%;--s:30px;--c:#3ec46d;--h:180px;--d:.95s"></span>
+    <span class="ball" style="left:74%;--s:40px;--c:#ea6f96;--h:240px;--d:.65s"></span>
+    <span class="ball" style="left:88%;--s:52px;--c:#2457a8;--h:280px;--d:.85s"></span>
+    <div id="conf"></div>
+    <div class="cr"><small>Prepared by</small><b>Arch. Muhammad Mudhafer</b></div>
+  </div>
+  <button id="introSkip">Skip ›</button>
+</div>
+<nav aria-label="Sections"><a class="home" href="#home"><b><i></i>Kids Play Area<small>Arch. Muhammad Mudhafer</small></b></a><div class="nl"><a href="#home">Home</a><a href="#zones">Plan</a><a href="#game">Game zone</a><a href="#soft">Soft play</a><a href="#kg">Kids 4–5</a><a href="#lobby">Lobby</a><a href="#games">Games</a><a href="#gallery">Gallery</a><a href="#drawings">Drawings</a></div><button id="mus" aria-pressed="false"><i><u></u><u></u><u></u></i>Music off</button></nav>
+<div id="crumb"><a href="#home">‹ Home</a><span id="crumbT"></span></div>
+
+<header class="hero" data-page="home">
+  <img src="img/r09.jpg" alt="Game zone corridor with racing simulators, arcade cabinets and pink, red and cyan neon lines under a black open ceiling">
+</header>
+<section class="band" style="padding-top:0" data-page="home">
+  <div class="sign">
+    <h1>Kids Play Area, Erbil</h1>
+    <p>A 460 m² basement turned into one bright world: a neon game zone, a soft play frame for ages 6–12, a calm pastel room for ages 4–5, and a welcoming lobby with lockers and a cashier lounge.</p>
+    <div class="credit"><small>Prepared by</small><b>Arch. Muhammad Mudhafer</b></div>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>460 m²</b><span>Basement hall</span></div>
+    <div class="fact"><b>6 zones</b><span>Split horizontally</span></div>
+    <div class="fact"><b>Ages 4–12</b><span>VR for 10+ only</span></div>
+    <div class="fact"><b>3.50 m</b><span>Open ceiling, painted black</span></div>
+  </div>
+</section>
+
+<section class="band" id="explore" data-page="home">
+  <div class="wrap">
+    <h2>Step inside</h2>
+    <p>Choose a zone to explore its renders, finishes and ideas.</p>
+    <div class="cards">
+      <a class="card" href="#game" style="--c:#7b2cbf;--i:0"><img src="th/r03.jpg" alt="" loading="lazy"><span><b>Game zone</b><small>Neon arcade, racing simulators and VR</small></span><em>9 renders</em></a>
+      <a class="card" href="#soft" style="--c:#e0322c;--i:1"><img src="th/r19.jpg" alt="" loading="lazy"><span><b>Soft play</b><small>Climbing frame and slides for ages 6–12</small></span><em>5 renders</em></a>
+      <a class="card" href="#kg" style="--c:#ea6f96;--i:2"><img src="th/r13.jpg" alt="" loading="lazy"><span><b>Kids 4–5</b><small>Pastel room, ball pit and animal rides</small></span><em>6 renders</em></a>
+      <a class="card" href="#lobby" style="--c:#2457a8;--i:3"><img src="th/r30.jpg" alt="" loading="lazy"><span><b>Lobby & cashier</b><small>Lockers, cashier counter and lounge</small></span><em>11 renders</em></a>
+      <a class="card plan" href="#zones" style="--c:#f6c624;--i:4"><svg id="miniPlan" aria-hidden="true"></svg><span><b>Zoning plan</b><small>How the 460 m² hall is divided</small></span><em>6 zones</em></a>
+      <a class="card" href="#games" style="--c:#ff8a1f;--i:5"><img src="th/r11.jpg" alt="" loading="lazy"><span><b>Game types</b><small>Every game and ride with its specs</small></span><em>32 games</em></a>
+      <a class="card" href="#drawings" style="--c:#ffffff;--i:6"><img src="dwg/sd04_t.jpg" alt="" loading="lazy" style="object-fit:contain;background:#fff"><span><b>Shop drawings</b><small>Walls, elevations, ceiling, floor, AC and ducts</small></span><em>6 sheets</em></a>
+      <a class="card" href="#gallery" style="--c:#35e0f0;--i:7"><img src="th/r10.jpg" alt="" loading="lazy"><span><b>Gallery</b><small>Every render and close-up details</small></span><em>31 renders</em></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="zones" style="background:var(--card)" data-page="zones">
+  <div class="wrap">
+    <h2>One hall, six zones</h2>
+    <p>The game zone runs along the north wall, soft play fills the west, and a straight corridor leads from the entrance past the lobby, cashier and WC to the kids room. Tap a zone to see it.</p>
+    <div class="plan">
+      <div class="fig"><svg id="planSvg" role="img" aria-label="Zoning plan of the hall"></svg></div>
+      <ul class="zl" id="zlist"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band game" id="game" data-page="game">
+  <div class="wrap zone">
+    <div class="main" data-set="game"></div>
+    <div class="copy">
+      <span class="tag">Game zone</span>
+      <h2>Neon arcade under an open sky of ducts</h2>
+      <p>Deep purple acoustic walls, a black-painted slab with exposed red sprinkler lines, and pink and cyan neon running the length of the room.</p>
+      <ul class="pts"><li>Racing and bike simulators, air hockey, skee-ball, basketball, foosball</li><li>VR station for ages 10+, non-violent titles only</li><li>Straight central aisle, column kept clear of every game</li></ul>
+    </div>
+  </div>
+  <div class="wrap thumbs" data-set="game" data-skip="1"></div>
+</section>
+
+<section class="band soft" id="soft" data-page="soft">
+  <div class="wrap zone flip">
+    <div class="main" data-set="soft"></div>
+    <div class="copy">
+      <span class="tag">Soft play · 6–12</span>
+      <h2>A primary-colour climbing frame with room to run</h2>
+      <p>A netted multi-level frame with tube and wave slides, a ball pool and a soft step tower, set against a sky-blue wall with green hills.</p>
+      <ul class="pts"><li>Own entrance from the corridor through a padded block portal</li><li>Thinned layout with clear floor between pieces</li><li>Grey safety vinyl throughout</li></ul>
+    </div>
+  </div>
+  <div class="wrap thumbs" data-set="soft" data-skip="1"></div>
+</section>
+
+<section class="band kg" id="kg" data-page="kg">
+  <div class="wrap zone">
+    <div class="main" data-set="kg"></div>
+    <div class="copy">
+      <span class="tag">Kids 4–5</span>
+      <h2>Soft pastels and wooden animal rides</h2>
+      <p>Mint panelled walls with glowing arched niches, a pink leather ball pit, a sand box and coin rides shaped as deer, plane, dinosaur and hippo.</p>
+      <ul class="pts"><li>Gypsum ceiling at +3.00 with cassette AC units</li><li>Low orange guard fence along the corridor</li><li>Yellow discs ringed in blue set into the vinyl</li></ul>
+    </div>
+  </div>
+  <div class="wrap thumbs" data-set="kg" data-skip="1"></div>
+</section>
+
+<section class="band lobby" id="lobby" data-page="lobby">
+  <div class="wrap zone flip">
+    <div class="main" data-set="lobby"></div>
+    <div class="copy">
+      <span class="tag">Lobby and cashier</span>
+      <h2>A warm welcome, lockers and a lounge</h2>
+      <p>Colourful lockers behind a "Welcome" wall, padded benches with shoe cubbies, an orange cashier counter on a purple feature wall, and a coral lounge for parents.</p>
+      <ul class="pts"><li>Hanging cloud signs guide families to lockers, cashier, WC and each zone</li><li>Glass double doors from the main entrance</li><li>Vinyl circle inlays only in the corridor, lobby, cashier and kids room</li></ul>
+    </div>
+  </div>
+  <div class="wrap thumbs" data-set="lobby" data-skip="1"></div>
+</section>
+
+<section class="band" id="details" data-page="gallery">
+  <div class="wrap">
+    <h2>Up close</h2>
+    <p>The finishes children actually touch.</p>
+    <div class="det" id="det"></div>
+  </div>
+</section>
+
+<section class="band" id="gallery" style="background:var(--card)" data-page="gallery">
+  <div class="wrap">
+    <h2>All renders</h2>
+    <div class="chips" id="chips" role="group" aria-label="Filter by zone"></div>
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" id="games" data-page="games">
+  <div class="wrap">
+    <h2>Game types</h2>
+    <p>Every game and ride planned for the hall, grouped by type, with its size, power and weight. Arcade and ride data come from the supplier's proforma invoice; violent, boxing and prize-gambling machines were left out on purpose.</p>
+    <div class="tally" id="tally"></div>
+    <div class="chips" id="gchips" role="group" aria-label="Filter by game type"></div>
+    <div class="gcards" id="gcards"></div>
+    <p class="note">Sizes are width × depth × height in cm. "To confirm" means the item is not in the supplier's invoice yet and needs a quote. Power is the rated power of each machine.</p>
+  </div>
+</section>
+
+<section class="band" id="drawings" data-page="drawings">
+  <div class="wrap">
+    <h2>Shop drawings</h2>
+    <p>Six A1 sheets: four plans at 1:100 drawn on the architect's basement plan, and two sheets of wall elevations at 1:50. Pick a part from the menu, then tap any drawing to zoom in and read dimensions.</p>
+    <div class="dlay">
+      <div class="dmenu" id="dmenu" role="navigation" aria-label="Drawing sections"></div>
+      <div class="dpanel" id="dpanel" aria-live="polite"></div>
+    </div>
+    <p class="note">Native DXF files and the multi-page PDF are available from the designer on request. Check all dimensions on site before fabrication.</p>
+  </div>
+</section>
+
+<dialog id="dv" aria-label="Drawing viewer"><div class="dvw"><div class="dvbar"><b id="dvT"></b><button id="dvOut" aria-label="Zoom out">−</button><span id="dvZ">Fit</span><button id="dvIn" aria-label="Zoom in">+</button><button id="dvFit">Fit</button><button id="dvPrev" aria-label="Previous sheet">‹</button><button id="dvNext" aria-label="Next sheet">›</button><button id="dvClose">Close</button></div><div class="dvbox" id="dvBox"><img id="dvImg" alt="" draggable="false"></div></div></dialog>
+
+<div id="pcredit"><span>Prepared by</span><b>Arch. Muhammad Mudhafer</b><small>Kids Play Area, Erbil · interior design</small></div>
+<div id="pager" class="band"><a id="pgPrev" href="#home"><small>Previous</small><b></b></a><a id="pgNext" href="#home"><small>Next</small><b></b></a></div>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <h2>Kids Play Area, Erbil</h2>
+      <p>Interior design concept for a basement play centre. All images are design renders; final equipment, colours and finishes may change during construction.</p>
+      <div class="credit"><small>Prepared by</small><b>Arch. Muhammad Mudhafer</b></div>
+    </div>
+    <div><a class="cta" href="#gallery">Browse all renders</a><p class="note" style="color:#bfb0d6">Back to the <a href="#zones">zoning plan</a></p></div>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Render viewer"><div class="lb"><img id="lbImg" alt=""><div class="bar"><span id="lbCap"></span><button id="lbPrev" aria-label="Previous">‹ Prev</button><button id="lbNext" aria-label="Next">Next ›</button><button id="lbClose">Close</button></div></div></dialog>
+
+<script>
+{
+/* ---------- music: small chiptune synthesised with Web Audio, 120 bpm, C-G-Am-F loop ---------- */
+const MU={ctx:null,master:null,timer:null,next:0,step:0,on:false};
+const hz=m=>440*Math.pow(2,(m-69)/12);
+const BASS=[36,43,45,41],CH=[[60,64,67],[59,62,67],[57,60,64],[57,60,65]];
+const MEL=[[72,0,76,79,76,0,72,74],[74,0,71,74,79,0,77,74],[72,0,76,72,69,0,72,76],[77,76,74,72,74,0,72,0]];
+let noiseBuf=null;
+const tone=(t,f,d,type,vol)=>{const c=MU.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g).connect(MU.master);o.start(t);o.stop(t+d+.02)};
+const noise=(t,d,vol,ft,fq)=>{const c=MU.ctx,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=noiseBuf;f.type=ft;f.frequency.value=fq;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0005,t+d);s.connect(f).connect(g).connect(MU.master);s.start(t);s.stop(t+d+.02)};
+const kick=t=>{const c=MU.ctx,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.15);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(MU.master);o.start(t);o.stop(t+.25)};
+const S16=.125;
+const play=(i,t)=>{const bar=Math.floor(i/16)%4,s=i%16;
+  if(s%4===0)kick(t);
+  if(s===4||s===12)noise(t,.14,.35,'bandpass',1800);
+  if(s%2===0)noise(t,.04,.12,'highpass',7000);
+  if(s%2===0)tone(t,hz(BASS[bar]+(s%8===6?12:0)),.2,'triangle',.32);
+  tone(t,hz(CH[bar][[0,1,2,1][s%4]]+12),.1,'square',.045);
+  if(s%2===0){const m=MEL[bar][s/2];if(m)tone(t,hz(m),.24,'triangle',.2)}};
+const tick=()=>{while(MU.next<MU.ctx.currentTime+.12){play(MU.step,MU.next);MU.next+=S16;MU.step++}};
+const sfx={
+  whoosh(){if(!MU.on)return;const t=MU.ctx.currentTime,c=MU.ctx,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=noiseBuf;f.type='bandpass';f.Q.value=2;f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(5000,t+.35);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.35,t+.15);g.gain.exponentialRampToValueAtTime(.0005,t+.4);s.connect(f).connect(g).connect(MU.master);s.start(t);s.stop(t+.45)},
+  sparkle(){if(!MU.on)return;const t=MU.ctx.currentTime;[72,76,79,84,88,91,96].forEach((m,k)=>tone(t+k*.06,hz(m),.35,'sine',.18))}};
+const musBtn=document.getElementById('mus');
+const setBtn=()=>{musBtn.classList.toggle('on',MU.on);musBtn.lastChild.textContent=MU.on?'Music on':'Music off';musBtn.setAttribute('aria-pressed',MU.on)};
+const musicStart=(vol=.32)=>{try{
+  if(!MU.ctx){MU.ctx=new (window.AudioContext||window.webkitAudioContext)();MU.master=MU.ctx.createGain();MU.master.connect(MU.ctx.destination);
+    noiseBuf=MU.ctx.createBuffer(1,MU.ctx.sampleRate,MU.ctx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  MU.ctx.resume();MU.master.gain.cancelScheduledValues(MU.ctx.currentTime);MU.master.gain.setValueAtTime(vol,MU.ctx.currentTime);
+  if(!MU.timer){MU.next=MU.ctx.currentTime+.05;MU.step=0;MU.timer=setInterval(tick,25)}
+  MU.on=true}catch(e){MU.on=false}setBtn()};
+const musicStop=()=>{if(MU.timer){clearInterval(MU.timer);MU.timer=null}if(MU.ctx)MU.master.gain.setTargetAtTime(0,MU.ctx.currentTime,.05);MU.on=false;setBtn()};
+const musicDuck=()=>{if(MU.on&&MU.ctx)MU.master.gain.setTargetAtTime(.14,MU.ctx.currentTime,.6)};
+musBtn.onclick=()=>MU.on?musicStop():musicStart(.14);
+
+/* ---------- intro timeline ---------- */
+const it=document.getElementById('intro'),itT=document.getElementById('introT'),mont=document.getElementById('mont'),bars=document.getElementById('bars');
+const F=[['r09','Play!','#f6c624'],['r03','Race!','#35e0f0'],['r19','Climb!','#ff3fa4'],['r13','Ride!','#ff8a1f'],['r22','Welcome!','#3ec46d']];
+mont.innerHTML=F.map(f=>`<div class="f"><img src="img/${f[0]}.jpg" alt=""><span class="w" style="--c:${f[2]}">${f[1]}</span></div>`).join('');
+const cols=['#f6c624','#ff3fa4','#35e0f0','#ff8a1f','#3ec46d','#ffffff'];
+itT.innerHTML=[...itT.textContent].map((ch,k)=>ch===' '?'<span style="width:.3em"></span>':`<span style="color:${cols[k%cols.length]};--r:${(k%2?14:-14)}deg;animation-delay:${(.55+k*.06).toFixed(2)}s,${(1.6+k*.08).toFixed(2)}s">${ch}</span>`).join('');
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+document.getElementById('conf').innerHTML=Array.from({length:44},(_,k)=>`<span class="cf" style="left:${(rnd()*100).toFixed(1)}%;background:${cols[k%5]};--x:${(rnd()*160-80).toFixed(0)}px;--a:${(rnd()*900-450).toFixed(0)}deg;--t:${(2.2+rnd()*1.6).toFixed(2)}s;--d:${(.3+rnd()*1.2).toFixed(2)}s"></span>`).join('');
+document.documentElement.style.overflow='hidden';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T=[];let done=false,started=false;
+const at=(s,fn)=>T.push(setTimeout(fn,s*1000));
+const end=()=>{if(done)return;done=true;T.forEach(clearTimeout);musicDuck();it.classList.add('out');document.documentElement.style.overflow='';setTimeout(()=>it.classList.add('gone'),950)};
+const start=sound=>{if(started)return;started=true;if(sound)musicStart(.32);it.classList.add('run');
+  if(reduce){it.classList.add('fin');at(2.5,end);return}
+  at(0,()=>{bars.classList.add('go');sfx.whoosh()});
+  F.forEach((f,i)=>at(.5+i,()=>{mont.children[i].classList.add('on');if(i)sfx.whoosh()}));
+  at(5.5,()=>{it.classList.add('fin');sfx.sparkle()});
+  at(9.5,end)};
+document.getElementById('go').onclick=()=>start(true);
+document.getElementById('goQuiet').onclick=()=>start(false);
+document.getElementById('introSkip').onclick=end;
+addEventListener('keydown',e=>{if(!done&&e.key==='Escape'){started?end():start(false)}});
+}
+{
+const Z={game:{n:'Game zone',c:'#7b2cbf'},soft:{n:'Soft play',c:'#e0322c'},kg:{n:'Kids 4–5',c:'#ea6f96'},lobby:{n:'Lobby & cashier',c:'#2457a8'}};
+const R=[
+['r09','game','Main aisle with racing simulators and neon'],['r03','game','Racing zone, claw machine and arcade'],['r05','game','Basketball, dance and UFO catcher'],['r07','game','Air hockey and wall game'],['r10','game','Open ceiling with neon, ducts and sprinklers'],['r04','game','Classic arcade cabinet'],['r11','game','Skee-ball lane'],['r08','game','Air hockey table'],['r06','game','Claw machine'],
+['r19','soft','Netted climbing frame with tube slide'],['r02','soft','Frame, slide and soft step tower'],['r20','soft','Soft step tower and hills wall'],['r18','soft','Ball pool inside the frame'],['r17','soft','Soft play entrance portal'],
+['r13','kg','Kids room with animal rides and ball pit'],['r15','kg','Ball pit, rides and sand box'],['r12','kg','Rides, fence and floor circles'],['r14','kg','View from the corridor fence'],['r01','kg','Ball pit and rides'],['r16','kg','Pink leather ball pit edge'],
+['r22','lobby','Lockers and welcome wall'],['r26','lobby','Cashier, signs and kids room entrance'],['r30','lobby','Cashier counter and lounge'],['r31','lobby','Parents lounge'],['r24','lobby','Benches with shoe cubbies'],['r23','lobby','Lockers in use'],['r25','lobby','Bench and cubbies'],['r32','lobby','Lounge corner'],['r29','lobby','Cashier counter detail'],['r27','lobby','Bench upholstery'],['r28','lobby','Vinyl floor with inlay circle']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pic=(i,big)=>`<button class="pic" data-i="${i}" aria-label="Open: ${esc(R[i][2])}"><img loading="lazy" src="${big?'img':'th'}/${R[i][0]}.jpg" alt="${esc(R[i][2])}"></button>`;
+const idx=z=>R.map((r,i)=>r[1]===z?i:-1).filter(i=>i>=0);
+document.querySelectorAll('.main[data-set]').forEach(el=>{el.innerHTML=pic(idx(el.dataset.set)[0],true)});
+document.querySelectorAll('.thumbs[data-set]').forEach(el=>{el.innerHTML=idx(el.dataset.set).slice(1).map(i=>pic(i)).join('')});
+const D=[['r16','Leather ball pit','Stitched faux leather, wipe-clean'],['r28','Sheet vinyl','Welded yellow disc with blue ring'],['r27','Bench seat','Blue leather on oak frame'],['r11','Skee-ball lane','Maple deck, chrome rails']];
+document.getElementById('det').innerHTML=D.map(d=>{const i=R.findIndex(r=>r[0]===d[0]);return `<figure>${pic(i)}<figcaption>${esc(d[1])}<small>${esc(d[2])}</small></figcaption></figure>`}).join('');
+// plan
+const hall=[[0,0],[0,22.9],[21,22.9],[21,15.45],[27.2,15.45],[27.2,7.7],[21,7.7],[21,4],[11.9,4],[11.9,0]];
+const P=[['game','Game zone',[[0,15.55],[21,15.55],[21,22.9],[0,22.9]],'#7b2cbf'],
+['soft','Soft play',[[0,0],[11.9,0],[11.9,15.55],[0,15.55]],'#e0322c'],
+['kg','Kids 4–5 & corridor',[[12.1,4],[21,4],[21,7.7],[22.8,7.7],[22.8,12.91],[16.6,12.91],[16.5,13],[11.9,13],[11.9,10.6],[12.1,10.5]],'#ea6f96'],
+[null,'WC',[[12.1,13],[16.5,13],[16.5,15.35],[12.1,15.35]],'#8a94a6'],
+['lobby','Cashier',[[16.6,12.91],[22.8,12.91],[22.8,15.45],[16.6,15.35]],'#f6c624'],
+['lobby','Lobby & lockers',[[23.2,7.7],[27.2,7.7],[27.2,15.45],[23.2,15.45]],'#2457a8']];
+const area=p=>Math.abs(p.reduce((s,[x,y],k)=>{const [a,b]=p[(k+1)%p.length];return s+x*b-a*y},0)/2);
+const cen=p=>{let x=0,y=0;p.forEach(q=>{x+=q[0];y+=q[1]});return [x/p.length,y/p.length]};
+const svg=document.getElementById('planSvg');
+const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const m=6,s=Math.min((W-2*m)/27.2,(H-2*m)/22.9),ox=(W-27.2*s)/2,oy=(H-22.9*s)/2;
+const pt=([x,y])=>`${(ox+x*s).toFixed(1)},${(oy+(22.9-y)*s).toFixed(1)}`;const fs=W<420?11:14;
+svg.innerHTML=`<polygon points="${hall.map(pt).join(' ')}" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`+
+P.map((z,k)=>{const [cx,cy]=cen(z[2]);const lbl=W<420?z[1].split(' ')[0]:z[1];const dark=z[3]!=='#f6c624';return `<g data-k="${k}" style="cursor:${z[0]?'pointer':'default'}"><polygon points="${z[2].map(pt).join(' ')}" fill="${z[3]}" fill-opacity=".88" stroke="var(--bg)" stroke-width="2"/>`+(area(z[2])>12||W>=420?`<text x="${pt([cx,cy]).split(',')[0]}" y="${pt([cx,cy]).split(',')[1]}" text-anchor="middle" dominant-baseline="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="${fs}" fill="${dark?'#fff':'#2a0f45'}">${esc(lbl)}</text>`:'')+`</g>`}).join('')+
+`<text x="${pt([27.2,11.6]).split(',')[0]-4}" y="${pt([27.2,11.6]).split(',')[1]}" text-anchor="end" dominant-baseline="middle" font-size="${fs-1}" fill="#fff" font-weight="700" font-family="Nunito,sans-serif">Entry ›</text>`;};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+svg.addEventListener('click',e=>{const g=e.target.closest('g[data-k]');if(!g)return;const z=P[+g.dataset.k][0];if(z)location.hash=z});
+document.getElementById('zlist').innerHTML=P.map(z=>`<li><a href="#${z[0]||'zones'}"><i style="background:${z[3]}"></i><span>${esc(z[1])}</span><em>${area(z[2]).toFixed(0)} m²</em></a></li>`).join('');
+// gallery
+const chips=document.getElementById('chips'),grid=document.getElementById('grid'),count=document.getElementById('count');
+let f='all';
+const F=[['all','All'],...Object.entries(Z).map(([k,v])=>[k,v.n])];
+const render=()=>{chips.innerHTML=F.map(([k,n])=>`<button data-f="${k}" aria-pressed="${k===f}">${esc(n)}</button>`).join('');const L=R.map((r,i)=>i).filter(i=>f==='all'||R[i][1]===f);grid.innerHTML=L.map(i=>pic(i)).join('');count.textContent=`${L.length} renders`;};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;render()});
+render();
+// mini plan on the home card
+document.getElementById('miniPlan').innerHTML=`<svg viewBox="-1 -1 29.2 24.9" preserveAspectRatio="xMidYMid meet" width="100%" height="100%"><polygon points="${hall.map(([x,y])=>x+','+(22.9-y)).join(' ')}" fill="#fff" stroke="#1a0b2b" stroke-width=".25"/>${P.map(z=>`<polygon points="${z[2].map(([x,y])=>x+','+(22.9-y)).join(' ')}" fill="${z[3]}" stroke="#fff" stroke-width=".15"/>`).join('')}</svg>`;
+// ---- game types ----
+const GT={race:['Racing & VR','#35e0f0'],sport:['Sports','#3ec46d'],skill:['Skill & reaction','#ff8a1f'],ride:['Kids rides','#ea6f96'],soft:['Soft & active play','#f6c624']};
+const G=[
+['VR 3Q (3-seat)','race','Game zone',1,'235 × 115 × 240',3000,382,'3 players · ages 10+','360° VR seat for three. Only non-violent titles (roller coaster, flight) are enabled; shooting and horror titles are switched off.'],
+['National Motorcycle 5DX','race','Game zone',1,'270 × 220 × 270',1000,320,'1 rider','Motion motorbike simulator with a 5D screen and lean-to-steer bike.'],
+['Sonic Rampage DX 65"','race','Game zone',1,'246 × 287 × 310',1200,710,'Side-by-side seats','Sit-down racing cabinet with a 65-inch screen and steering wheels.'],
+['Crisis Rescue','skill','Game zone',1,'180 × 248 × 262',800,500,'4 players','Firefighting team game: four water-jet nozzles aimed at a 65-inch screen.'],
+['Bowling game','sport','Game zone',1,'171 × 289 × 242',600,620,'1–2 players','Short maple bowling lane with real pins and light balls.'],
+['Slam Dunk Master','sport','Game zone',2,'252 × 99 × 258',800,250,'1 player each','Basketball shooting lane with moving hoop and score board.'],
+['Surprise basketball','sport','Game zone',1,'150 × 80 × 201',150,100,'1 player','Compact basketball machine for younger players.'],
+['Just Do It (football)','sport','Game zone',1,'210 × 99 × 215',500,400,'1 player','Kick-the-target football game with lit goals.'],
+['Curved Hockey','sport','Game zone',1,'215 × 88 × 125',500,180,'2 players','Air hockey on a curved, glowing table; free-standing with 1.2 m at each goal.'],
+['Foosball table','sport','Game zone',1,'145 × 75 × 90',null,null,'2–4 players','Classic table football, no power needed.'],
+['Tap 2 Win','skill','Game zone',1,'193 × 96 × 298',300,300,'1–2 players','Fast reaction game: hit the lit buttons before they go out.'],
+['Boom Ball','skill','Game zone',1,'255 × 106 × 235',150,230,'1–2 players','Throw soft balls at moving light targets.'],
+['Save the UFO','skill','Game zone',1,'100 × 104 × 304',600,215,'1 player','Timing and skill game with a tall lit UFO tower.'],
+['Fun Wheel','skill','Game zone',1,'84 × 181 × 280',600,200,'1 player','Big lit wheel game of timing, with a tall light-up cabinet.'],
+['Jedi Emperor','skill','Game zone',1,'100 × 90 × 140',300,50,'1 child','Low kids cabinet game sized for smaller children.'],
+['Dance machine','skill','Game zone',1,'200 × 200 × 250',null,null,'1–2 players','Step-on-the-arrow dance game with music.'],
+['Drum game','skill','Game zone',1,'130 × 120 × 200',null,null,'1–2 players','Rhythm game played on real drum pads.'],
+['Interactive wall game','skill','Game zone',1,'280 × 15 × 240',null,null,'Group','Projected wall: children throw balls or touch to pop targets.'],
+['Soft play structure','soft','Soft play',1,'1040 × 680 × 325',null,null,'Ages 6–12','Multi-level netted frame with tube and wave slides, ball pool and obstacles (play supplier, as per design).'],
+['Super climber','soft','Soft play',1,'520 × 250 × 320',null,null,'Ages 6–12','Padded step tower inside a netted frame for climbing.'],
+['Interactive floor projection','soft','Soft play',1,'320 × 165',null,null,'Group','Floor projector game: step on fish, bubbles and balls.'],
+['Toddler soft play','soft','Kids 4–5',1,'550 × 280 × 120',null,null,'Ages 4–5','Pink leather ball pit with soft blocks and a low slide.'],
+['Sand pit','soft','Kids 4–5',1,'220 × 260 × 30',null,null,'Ages 4–5','Timber sand box with toys.'],
+['Mini Hockey','sport','Kids 4–5',1,'160 × 80 × 98',150,65,'2 children','Low air hockey table for small children.'],
+['Brachiosaurus ride','ride','Kids 4–5',1,'80 × 110 × 100',80,70,'1 child','Gentle coin ride shaped as a long-neck dinosaur.'],
+['Pterosaur ride','ride','Kids 4–5',1,'80 × 110 × 100',80,70,'1 child','Gentle coin ride shaped as a flying dinosaur (plane look).'],
+['Small dinosaur ride','ride','Kids 4–5',1,'110 × 69 × 88',180,null,'1 child','Small rocking dinosaur ride.'],
+['Wonderful Deer Paradise','ride','Kids 4–5',1,'103 × 90 × 120',120,30,'1 child','Wooden-look deer ride.'],
+['Space Rabbit spin cup','ride','Kids 4–5',1,'111 × 129 × 128',130,110,'1–2 children','Slow spinning cup ride with a rabbit theme.'],
+['Hamburger Dog spin cup','ride','Kids 4–5',1,'115 × 115 × 128',130,106,'1–2 children','Slow spinning cup ride with a burger-dog theme.'],
+['Supercar ride','ride','Kids 4–5',1,'158 × 92 × 194',160,141,'1 child','Sports-car kiddie ride with screen and steering wheel.']];
+const units=G.reduce((a,g)=>a+g[3],0),kw=G.reduce((a,g)=>a+(g[5]||0)*g[3],0)/1000;
+document.getElementById('tally').innerHTML=[[units,'Games and rides'],[Object.keys(GT).length,'Game types'],[kw.toFixed(1)+' kW','Rated power (known items)'],['10+','Minimum age for VR']].map(t=>`<div><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+const gch=document.getElementById('gchips'),gcs=document.getElementById('gcards');let gf='all';
+const gdraw=()=>{gch.innerHTML=[['all','All ('+units+')'],...Object.entries(GT).map(([k,v])=>[k,v[0]+' ('+G.filter(g=>g[1]===k).reduce((a,g)=>a+g[3],0)+')'])].map(([k,n])=>`<button data-f="${k}" aria-pressed="${k===gf}">${esc(n)}</button>`).join('');
+  gcs.innerHTML=G.filter(g=>gf==='all'||g[1]===gf).map((g,i)=>`<article class="gc" style="--i:${i}"><h3>${esc(g[0])}${g[3]>1?`<em>× ${g[3]}</em>`:''}</h3><span class="t" style="background:${GT[g[1]][1]}">${esc(GT[g[1]][0])}</span><p>${esc(g[8])}</p><dl><dt>Zone</dt><dd>${esc(g[2])}</dd><dt>Size</dt><dd>${esc(g[4])} cm</dd><dt>Power</dt><dd${g[5]==null?' class="tbc"':''}>${g[5]==null?(g[1]==='soft'||g[0].startsWith('Foos')?'None / low':'To confirm'):g[5]>=1000?(g[5]/1000).toFixed(1)+' kW':g[5]+' W'}</dd><dt>Weight</dt><dd${g[6]==null?' class="tbc"':''}>${g[6]==null?'To confirm':g[6]+' kg'}</dd><dt>Players</dt><dd>${esc(g[7])}</dd></dl></article>`).join('')};
+gch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gf=b.dataset.f;gdraw();gcs.querySelectorAll('.gc').forEach(c=>c.style.animation='none')});
+gdraw();
+// ---- shop drawings ----
+const DW=[['sd01','SD-01 Wall setting-out plan','New partitions W1 and W2, doors D1–D5, fence, wall types and wall finishes, full dimension chains.'],
+['sd02','SD-02 Reflected ceiling plan','Open ceiling +3.50 and gypsum +3.00 / +2.80, light and neon setting-out, sprinklers and hanging signs.'],
+['sd03','SD-03 Floor finish plan','Sheet vinyl in every zone, yellow and blue inlay circles with centres and radii, zone areas and skirting.'],
+['sd04','SD-04 AC cassette & duct plan','10 ceiling cassettes with setting-out and schedule, 2 fresh-air ducts with grille positions and levels.'],
+['sd05','SD-05 Wall elevations: game zone & soft play','Eight internal elevations at 1:50: purple acoustic panels, neon waves, doors D1/D2 and the soft play portal, with every machine against its wall.'],
+['sd06','SD-06 Wall elevations: kids 4–5, cashier & lobby','Nine internal elevations at 1:50: mint panels with arched niches, fence and gate, CASHIER and WELCOME letters, lockers, shoe benches and the wall finish table.']];
+const EL={
+ game:{n:'Game zone',c:'#7b3fc4',sheet:'sd05',d:'Deep purple acoustic fabric panels (WF-1), joints @600, full height to the open ceiling +3.50. Machines are shown dashed against each wall.',
+  e:[['e-01','E-01 North wall','21.00 m long. VR, motorcycle, Sonic Rampage, bowling, Crisis Rescue, 2 Slam Dunk, Surprise basketball, dance machine and football.'],
+     ['e-02','E-02 West wall','7.35 m. Pink and cyan LED neon wave at +2.30.'],
+     ['e-03','E-03 South wall (partition W1)','21.00 m. Door D1 (1.20 × 2.20) to the soft play, plus wall game, Jedi, Fun Wheel, Tap 2 Win, UFO, drum and Boom Ball.'],
+     ['e-04','E-04 East wall','7.35 m. Pink and cyan LED neon wave at +2.30.']]},
+ soft:{n:'Soft play 6–12',c:'#2f7fd1',sheet:'sd05',d:'Sky-blue washable paint with a green hills mural up to +1.20 (WF-2). The soft play frame and climber are by the supplier, shown dashed.',
+  e:[['e-05','E-05 West wall','15.55 m. Soft play structure, column at 7.30, super climber.'],
+     ['e-06','E-06 North wall (partition W1)','11.90 m. Super climber and door D1 to the game zone.'],
+     ['e-07','E-07 South wall','11.90 m. Soft play structure along the full wall.'],
+     ['e-08','E-08 East wall (to corridor)','15.55 m. Padded entrance portal D2 (2.40 × 2.40) with the SOFT PLAY sign.']]},
+ kg:{n:'Kids 4–5',c:'#3aa37a',sheet:'sd06',d:'Mint MDF panels with V-joints @450 up to +2.70, white paint above, lit arched niches (WF-3). Gypsum ceiling +3.00.',
+  e:[['e-09','E-09 North side (corridor)','10.65 m. Solid wall, gate D5 and a 0.90 m padded fence, open above.'],
+     ['e-10','E-10 South wall','8.90 m. Six arched niches, toddler soft play / ball pit and sand pit.'],
+     ['e-11','E-11 West wall','6.50 m. Three arched niches.'],
+     ['e-12','E-12 East wall','3.70 m. One arched niche.']]},
+ cashier:{n:'Cashier',c:'#a0336b',sheet:'sd06',d:'Purple feature wall with 3D CASHIER letters (WF-4).',
+  e:[['e-13','E-13 Cashier feature wall','6.20 m. CASHIER letters at +2.15 to +2.65, counter 1.05 high in front, banquette seat.']]},
+ lobby:{n:'Lobby',c:'#c8902a',sheet:'sd06',d:'Cream paint with pastel arch panels and WELCOME letters (WF-5).',
+  e:[['e-14','E-14 West wall (W2)','7.75 m. Glass double door D3 into the play area, WELCOME sign and two arch panels.'],
+     ['e-15','E-15 South wall','4.00 m. Locker bank of 24 doors with a LOCKERS sign.'],
+     ['e-16','E-16 North wall','4.00 m. Shoe bench with cubbies and two arch panels.'],
+     ['e-17','E-17 East wall (main entrance)','7.75 m. Shoe bench and the existing entrance D4 (check on site).']]}};
+const FIN=[['WF-1','#4b1d78','Game zone','Deep purple acoustic fabric panels on battens, joints @600, full height'],
+ ['WF-2','#8fd0f2','Soft play','Sky-blue washable paint + green hills mural to 1.20'],
+ ['WF-3','#bfe8d2','Kids 4–5','Mint MDF panels, V-joints @450 to 2.70, lit arched niches'],
+ ['WF-4','#7a2a8c','Cashier','Purple feature wall + 3D CASHIER letters'],
+ ['WF-5','#f4e6cc','Lobby','Cream paint, pastel arch panels, WELCOME letters'],
+ ['WF-6','#ffffff','WC','White ceramic tiles to ceiling +2.80']];
+const DM=[['Overview',[['all','All sheets','6']]],
+ ['Plans · 1:100',[['sd01','Walls & doors','SD-01'],['sd02','Ceiling','SD-02'],['sd03','Floor','SD-03'],['sd04','AC & ducts','SD-04']]],
+ ['Wall elevations · 1:50',Object.entries(EL).map(([k,v])=>['el-'+k,v.n,v.e.length+(v.e.length>1?' walls':' wall'),v.c])],
+ ['Schedules',[['fin','Wall finishes','6']]]];
+const dmenu=document.getElementById('dmenu'),dpanel=document.getElementById('dpanel');
+dmenu.innerHTML=DM.map(([g,it])=>`<h3>${esc(g)}</h3>`+it.map(([k,n,m,c])=>`<a href="#drawings/${k}" data-k="${k}">${c?`<i style="--c:${c}"></i>`:''}${esc(n)}<em>${esc(m)}</em></a>`).join('')).join('');
+let VL=[];
+const fig=(src,big,t,d,i)=>`<button class="dfig" data-v="${i}"><img src="${src}" alt="${esc(t)}" loading="lazy"><b>${esc(t)}</b>${d?`<small>${esc(d)}</small>`:''}</button>`;
+const sheetFig=(d,i)=>fig(`dwg/${d[0]}_t.jpg`,`dwg/${d[0]}.jpg`,d[1],d[2],i);
+const dpanelShow=k=>{
+  if(!DM.some(g=>g[1].some(x=>x[0]===k)))k='all';
+  dmenu.querySelectorAll('a').forEach(a=>a.dataset.k===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  requestAnimationFrame(()=>{const ca=dmenu.querySelector('a[aria-current]');if(ca&&innerWidth<=900)dmenu.scrollLeft=ca.offsetLeft-dmenu.offsetLeft-dmenu.clientWidth/2+ca.offsetWidth/2});
+  let h='';
+  if(k==='all'){VL=DW.map(d=>({src:`dwg/${d[0]}.jpg`,t:d[1]}));
+    h=`<header><h3>All sheets</h3><span>SD-01 to SD-06 · A1</span></header><p>The full set on one page. Use the menu to see each part on its own.</p><div class="dgrid">${DW.map(sheetFig).join('')}</div>`}
+  else if(k.startsWith('sd')){const d=DW.find(x=>x[0]===k);VL=[{src:`dwg/${d[0]}.jpg`,t:d[1]}];
+    h=`<header><h3>${esc(d[1].replace(/^SD-0\d /,''))}</h3><span>${d[1].slice(0,5)} · A1 · 1:100</span></header><p>${esc(d[2])}</p>${fig(`dwg/${d[0]}.jpg`,'',d[1],'Tap to open full size and zoom.',0)}`}
+  else if(k.startsWith('el-')){const z=EL[k.slice(3)];VL=z.e.map(e=>({src:`dwg/el/${e[0]}.jpg`,t:e[1]+' · '+z.n}));
+    h=`<header><h3>${esc(z.n)} · wall elevations</h3><span>${z.sheet.toUpperCase().replace('SD','SD-')} · 1:50</span></header><p>${esc(z.d)}</p>${z.e.map((e,i)=>fig(`dwg/el/${e[0]}.jpg`,'',e[1],e[2],i)).join('')}`}
+  else if(k==='fin'){VL=[{src:'dwg/sd06.jpg',t:'SD-06 Wall elevations: kids 4–5, cashier & lobby'}];
+    h=`<header><h3>Wall finishes</h3><span>WF-1 to WF-6</span></header><p>Wall finish codes used on SD-01 and on every elevation.</p><table class="dtbl"><thead><tr><th>Code</th><th>Zone</th><th>Finish</th></tr></thead><tbody>${FIN.map(f=>`<tr><td><span class="sw" style="background:${f[1]}"></span>${f[0]}</td><td>${esc(f[2])}</td><td>${esc(f[3])}</td></tr>`).join('')}</tbody></table>`}
+  dpanel.innerHTML=h};
+dpanel.addEventListener('click',e=>{const b=e.target.closest('.dfig');if(!b)return;try{dv.showModal()}catch(err){dv.setAttribute('open','')}dvShow(+b.dataset.v)});
+const dv=document.getElementById('dv'),dvImg=document.getElementById('dvImg'),dvBox=document.getElementById('dvBox'),dvZ=document.getElementById('dvZ');let dz=1,dk=0;
+const dzSet=(z,cx,cy)=>{const bw=dvBox.clientWidth,bh=dvBox.clientHeight;const fx=cx??bw/2,fy=cy??bh/2;const ox=(dvBox.scrollLeft+fx)/(dvImg.offsetWidth||1),oy=(dvBox.scrollTop+fy)/(dvImg.offsetHeight||1);
+  const ar=(dvImg.naturalWidth&&dvImg.naturalHeight)?dvImg.naturalWidth/dvImg.naturalHeight:841/594;
+  dz=Math.min(4,Math.max(1,z));const fitW=Math.min(bw,bh*ar);dvImg.style.width=(fitW*dz)+'px';dvZ.textContent=dz===1?'Fit':Math.round(dz*100)+'%';
+  dvBox.scrollLeft=ox*dvImg.offsetWidth-fx;dvBox.scrollTop=oy*dvImg.offsetHeight-fy;dvImg.style.marginTop=dz===1?Math.max(0,(bh-dvImg.offsetHeight)/2)+'px':'0'};
+const dvShow=k=>{dk=(k+VL.length)%VL.length;const v=VL[dk];document.getElementById('dvT').textContent=v.t+(VL.length>1?`  (${dk+1}/${VL.length})`:'');dvImg.src=v.src;dvImg.alt=v.t;dzSet(1);
+  const one=VL.length<2;document.getElementById('dvPrev').hidden=one;document.getElementById('dvNext').hidden=one};
+dvImg.addEventListener('load',()=>dzSet(dz));
+document.getElementById('dvIn').onclick=()=>dzSet(dz*1.5);document.getElementById('dvOut').onclick=()=>dzSet(dz/1.5);document.getElementById('dvFit').onclick=()=>dzSet(1);
+document.getElementById('dvPrev').onclick=()=>dvShow(dk-1);document.getElementById('dvNext').onclick=()=>dvShow(dk+1);document.getElementById('dvClose').onclick=()=>dv.close();
+dvImg.addEventListener('dblclick',e=>{const r=dvBox.getBoundingClientRect();dzSet(dz>=2.5?1:dz*2,e.clientX-r.left,e.clientY-r.top)});
+dvBox.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const r=dvBox.getBoundingClientRect();dzSet(dz*(e.deltaY<0?1.2:1/1.2),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+let dg=null;dvBox.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dg={x:e.clientX,y:e.clientY,l:dvBox.scrollLeft,t:dvBox.scrollTop};dvBox.classList.add('drag')});
+addEventListener('pointermove',e=>{if(!dg)return;dvBox.scrollLeft=dg.l-(e.clientX-dg.x);dvBox.scrollTop=dg.t-(e.clientY-dg.y)});
+addEventListener('pointerup',()=>{dg=null;dvBox.classList.remove('drag')});
+addEventListener('resize',()=>{if(dv.open)dzSet(dz)});
+dv.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='=')dzSet(dz*1.5);if(e.key==='-')dzSet(dz/1.5);if(e.key==='ArrowRight'&&dz===1)dvShow(dk+1);if(e.key==='ArrowLeft'&&dz===1)dvShow(dk-1)});
+// pages
+const PG=[['home','Home'],['zones','Zoning plan'],['game','Game zone'],['soft','Soft play'],['kg','Kids 4–5'],['lobby','Lobby & cashier'],['games','Game types'],['gallery','Gallery'],['drawings','Shop drawings']];
+const crumb=document.getElementById('crumb'),crumbT=document.getElementById('crumbT'),pager=document.getElementById('pager'),pp=document.getElementById('pgPrev'),pn=document.getElementById('pgNext');
+let curPg=null;
+const route=()=>{let [h,sub]=location.hash.slice(1).split('/');let k=PG.findIndex(p=>p[0]===h);if(k<0){k=0;h='home'}
+  if(h==='drawings')dpanelShow(sub||'all');
+  if(h===curPg&&sub!==undefined){document.title=PG[k][1]+' · Kids Play Area Erbil';const r=dpanel.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)scrollTo(0,dpanel.offsetTop-(innerWidth<=900?130:90));return}
+  curPg=h;
+  document.querySelectorAll('[data-page]').forEach(el=>{const on=el.dataset.page===h;el.classList.toggle('show',on);el.classList.remove('enter');if(on){void el.offsetWidth;el.classList.add('enter')}});
+  document.querySelectorAll('nav[aria-label=Sections] a[href^="#"]').forEach(a=>a.getAttribute('href')==='#'+h&&!a.classList.contains('home')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  crumb.classList.toggle('hide',k===0);crumbT.textContent='/  '+PG[k][1];pager.classList.toggle('hide',k===0);
+  const pr=PG[k-1],nx=PG[k+1];pp.classList.toggle('none',!pr||k===1);if(pr){pp.href='#'+pr[0];pp.lastChild.textContent=pr[1]}
+  pn.classList.toggle('none',!nx);if(nx){pn.href='#'+nx[0];pn.lastChild.textContent=nx[1]}
+  document.title=k?PG[k][1]+' · Kids Play Area Erbil':'Kids Play Area Erbil';
+  window.scrollTo(0,0);draw()};
+addEventListener('hashchange',route);route();
+// lightbox
+const lb=document.getElementById('lb'),li=document.getElementById('lbImg'),lc=document.getElementById('lbCap');let cur=0,list=[];
+const show=i=>{cur=i;const r=R[list[i]];li.src=`img/${r[0]}.jpg`;li.alt=r[2];lc.textContent=`${Z[r[1]].n} · ${r[2]}  (${i+1}/${list.length})`};
+document.addEventListener('click',e=>{const b=e.target.closest('button.pic');if(!b)return;const i=+b.dataset.i;const inGrid=b.closest('#grid');list=inGrid?[...grid.querySelectorAll('button.pic')].map(x=>+x.dataset.i):idx(R[i][1]);show(list.indexOf(i));try{lb.showModal()}catch(err){lb.setAttribute('open','')}});
+const step=d=>show((cur+d+list.length)%list.length);
+document.getElementById('lbPrev').onclick=()=>step(-1);document.getElementById('lbNext').onclick=()=>step(1);document.getElementById('lbClose').onclick=()=>lb.close();
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+li.addEventListener('click',()=>step(1));
+}
+</script>
+</body>
+</html>
