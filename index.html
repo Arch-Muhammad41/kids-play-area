@@ -677,6 +677,7 @@ const EL={
      ['e-15','E-15 South wall','4.00 m. Locker bank of 24 doors with a LOCKERS sign.'],
      ['e-16','E-16 North wall','4.00 m. Shoe bench with cubbies and two arch panels.'],
      ['e-17','E-17 East wall (main entrance)','7.75 m. Shoe bench and the existing entrance D4 (check on site).']]}};
+const ELS={"e-01":[1400,341],"e-02":[1400,873],"e-03":[1400,341],"e-04":[1400,872],"e-05":[1400,450],"e-06":[1400,574],"e-07":[1400,574],"e-08":[1400,450],"e-09":[1400,575],"e-10":[1400,673],"e-11":[1400,878],"e-12":[1220,1185],"e-13":[1400,913],"e-14":[1400,758],"e-15":[1292,1185],"e-16":[1292,1184],"e-17":[1400,757]};
 const FIN=[['WF-1','#4b1d78','Game zone','Deep purple acoustic fabric panels on battens, joints @600, full height'],
  ['WF-2','#8fd0f2','Soft play','Sky-blue washable paint + green hills mural to 1.20'],
  ['WF-3','#bfe8d2','Kids 4–5','Mint MDF panels, V-joints @450 to 2.70, lit arched niches'],
@@ -690,7 +691,7 @@ const DM=[['Overview',[['all','All sheets','6']]],
 const dmenu=document.getElementById('dmenu'),dpanel=document.getElementById('dpanel');
 dmenu.innerHTML=DM.map(([g,it])=>`<h3>${esc(g)}</h3>`+it.map(([k,n,m,c])=>`<a href="#drawings/${k}" data-k="${k}">${c?`<i style="--c:${c}"></i>`:''}${esc(n)}<em>${esc(m)}</em></a>`).join('')).join('');
 let VL=[];
-const fig=(src,big,t,d,i)=>`<button class="dfig" data-v="${i}"><img src="${src}" alt="${esc(t)}" loading="lazy"><b>${esc(t)}</b>${d?`<small>${esc(d)}</small>`:''}</button>`;
+const fig=(src,big,t,d,i,wh)=>`<button class="dfig" data-v="${i}"><img src="${src}" alt="${esc(t)}" loading="lazy"${wh?` width="${wh[0]}" height="${wh[1]}"`:' width="841" height="594"'}><b>${esc(t)}</b>${d?`<small>${esc(d)}</small>`:''}</button>`;
 const sheetFig=(d,i)=>fig(`dwg/${d[0]}_t.jpg`,`dwg/${d[0]}.jpg`,d[1],d[2],i);
 const dpanelShow=k=>{
   if(!DM.some(g=>g[1].some(x=>x[0]===k)))k='all';
@@ -702,7 +703,7 @@ const dpanelShow=k=>{
   else if(k.startsWith('sd')){const d=DW.find(x=>x[0]===k);VL=[{src:`dwg/${d[0]}.jpg`,t:d[1]}];
     h=`<header><h3>${esc(d[1].replace(/^SD-0\d /,''))}</h3><span>${d[1].slice(0,5)} · A1 · 1:100</span></header><p>${esc(d[2])}</p>${fig(`dwg/${d[0]}.jpg`,'',d[1],'Tap to open full size and zoom.',0)}`}
   else if(k.startsWith('el-')){const z=EL[k.slice(3)];VL=z.e.map(e=>({src:`dwg/el/${e[0]}.jpg`,t:e[1]+' · '+z.n}));
-    h=`<header><h3>${esc(z.n)} · wall elevations</h3><span>${z.sheet.toUpperCase().replace('SD','SD-')} · 1:50</span></header><p>${esc(z.d)}</p>${z.e.map((e,i)=>fig(`dwg/el/${e[0]}.jpg`,'',e[1],e[2],i)).join('')}`}
+    h=`<header><h3>${esc(z.n)} · wall elevations</h3><span>${z.sheet.toUpperCase().replace('SD','SD-')} · 1:50</span></header><p>${esc(z.d)}</p>${z.e.map((e,i)=>fig(`dwg/el/t/${e[0]}.jpg`,'',e[1],e[2],i,ELS[e[0]])).join('')}`}
   else if(k==='fin'){VL=[{src:'dwg/sd06.jpg',t:'SD-06 Wall elevations: kids 4–5, cashier & lobby'}];
     h=`<header><h3>Wall finishes</h3><span>WF-1 to WF-6</span></header><p>Wall finish codes used on SD-01 and on every elevation.</p><table class="dtbl"><thead><tr><th>Code</th><th>Zone</th><th>Finish</th></tr></thead><tbody>${FIN.map(f=>`<tr><td><span class="sw" style="background:${f[1]}"></span>${f[0]}</td><td>${esc(f[2])}</td><td>${esc(f[3])}</td></tr>`).join('')}</tbody></table>`}
   dpanel.innerHTML=h};
